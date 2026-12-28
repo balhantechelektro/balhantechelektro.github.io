@@ -43,11 +43,17 @@ nav a{text-decoration:none;color:#c8ced5;padding:10px 8px;border-radius:6px;font
 header nav a[aria-current]{color:#fff;background:linear-gradient(var(--b),var(--b)) 50% 100%/calc(100% - 16px) 2px no-repeat}nav a:hover{color:#fff;background:var(--ch2)}
 header .logo,header nav a,header .hq{white-space:nowrap}header .logo{flex:none}header nav,header .hq{flex:none}header .hq{padding:0 14px;font-size:13.5px;min-height:40px}
 @media(min-width:1131px){header nav a{font-size:13.5px;padding:10px 7px}header nav{gap:0}header nav a[aria-current]{background-size:calc(100% - 14px) 2px}}
-.taal{display:flex;border:1px solid #3a4049;border-radius:7px;overflow:hidden;flex:none}
-.taal button{min-width:36px;min-height:40px;border:0;background:none;color:#c8ced5;font:600 13px Inter,sans-serif;cursor:pointer}
-.taal button:hover{color:#fff;background:var(--ch2)}.taal button[aria-pressed=true]{background:var(--b);color:#04141a}.taal button:focus-visible{outline-offset:-3px}
+.taal{position:relative;flex:none}
+.taal button{display:flex;align-items:center;gap:7px;min-height:40px;border:1px solid #3a4049;border-radius:7px;background:none;color:#e6ebef;padding:0 9px;font:600 13px Inter,sans-serif;cursor:pointer}
+.taal button:hover,.taal [aria-expanded=true]{border-color:var(--b);background:var(--ch2)}
+.vlag{width:21px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.18)}.pijl{width:10px;height:10px;flex:none}
+@media(min-width:1191px){header nav a:not(.btn){font-size:13px!important}#taalK{padding:0 7px;gap:6px}}
+.tl{display:grid;text-align:left;line-height:1.2}.tl small{font-size:10.5px;font-weight:500;color:var(--mut)}.tl b{font-size:12.5px;font-weight:600}
+.taal .keus{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:150px;padding:5px;background:var(--ch);border:1px solid var(--line);border-radius:9px;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.taal .keus[hidden]{display:none}.taal .keus button{width:100%;border-color:transparent;min-height:42px}
+.taal .keus [aria-pressed=true]{color:var(--b)}.taal .keus [aria-pressed=true]::after{content:"\2713";margin-left:auto}
 .menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:8px;cursor:pointer}
-@media(max-width:1130px){
+@media(max-width:1190px){
  header nav{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px 18px}
  header nav.open{display:flex}.menu{display:inline-flex;align-items:center;justify-content:center}header .hq{display:none}}
 
@@ -262,6 +268,8 @@ header{view-transition-name:kop}
   <radialGradient id="spot" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#3fc6e6" stop-opacity=".22"/><stop offset=".6" stop-color="#3fc6e6" stop-opacity="0"/></radialGradient>
   <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a1e24" stroke-width="1"/></pattern>
+  <symbol id="vlag-nl" viewBox="0 0 60 40"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#ae1c28" d="M0 0h60v13.330H0z"/><path fill="#21468b" d="M0 26.670h60V40H0z"/></symbol>
+  <symbol id="vlag-en" viewBox="0 0 60 40"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3.200" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7.500" d="M30 0v40M0 20h60"/></symbol>
   <symbol id="logo" viewBox="24 16 252 252"><circle cx="150" cy="142" r="126" fill="#000"/><path d="M164.5 173.4C184.3 190.6 213.3 184.6 220.7 163.5A88 92 0 1 0 138 224C162 224 182 220 199 210.5" fill="none" stroke="#3fc6e6" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(31.4 0) skewX(-14)"><rect x="89" y="48" width="21" height="140" rx="5" fill="#3fc6e6"/><ellipse cx="141" cy="140" rx="33" ry="38" fill="none" stroke="#3fc6e6" stroke-width="20"/></g></symbol>
  </defs>
 </svg>
@@ -271,7 +279,7 @@ header{view-transition-name:kop}
  <nav id="nav">
   <a href="#home">Hoofdpagina</a><a href="#competenties">Competenties</a><a href="#over">Over ons</a><a href="#diensten">Diensten</a><a href="#beveiliging">Beveiliging</a><a href="#werkplaats">Werkplaats</a><a href="#projecten">Projecten</a><a href="#contact">Contact</a>
  </nav>
- <div class="taal" id="taal" role="group" aria-label="Taal"><button type="button" data-l="nl" lang="nl" title="Nederlands">NL</button><button type="button" data-l="en" lang="en" title="English">EN</button></div>
+ <div class="taal" id="taal"><button type="button" id="taalK" aria-label="Taal kiezen" aria-expanded="false" aria-controls="taalM"><svg class="vlag" aria-hidden="true"><use href="#vlag-nl"/></svg><span class="tl"><small>Taal</small><b>Nederlands</b></span><svg class="pijl" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="keus" id="taalM" hidden><button type="button" data-l="nl" lang="nl"><svg class="vlag" aria-hidden="true"><use href="#vlag-nl"/></svg>Nederlands</button><button type="button" data-l="en" lang="en"><svg class="vlag" aria-hidden="true"><use href="#vlag-en"/></svg>English</button></div></div>
  <a class="btn p hq" href="#contact">Offerte aanvragen</a>
  <button class="menu" id="menu" aria-label="Menu openen" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg></button>
 </div></header>
@@ -462,7 +470,8 @@ header{view-transition-name:kop}
 
 <script>
 /* Engelse vertaling: Nederlands -> Engels */
-const EN={"Hoofdpagina":"Home",
+const EN={"Taal kiezen":"Choose language",
+"Hoofdpagina":"Home",
 "Competenties":"Expertise",
 "Over ons":"About us",
 "Diensten":"Services",
@@ -1003,9 +1012,14 @@ const zetT=n=>{if(/^(SCRIPT|STYLE)$/.test(n.parentNode?.nodeName))return;if(!org
 const zetA=e=>{for(const a of['aria-label','alt']){if(!e.hasAttribute(a))continue;const o=orgA.get(e)||{};o[a]??=e.getAttribute(a);orgA.set(e,o);e.setAttribute(a,vert(o[a]))}};
 const zet=r=>{if(r.nodeType==3)return zetT(r);if(r.nodeType!=1)return;const w=document.createTreeWalker(r,5);let n=r;do n.nodeType==3?zetT(n):zetA(n);while(n=w.nextNode())};
 const kies=(l,bewaar)=>{taal=l=='en'?'en':'nl';document.documentElement.lang=taal;zet(document.body);titel();
- for(const b of $('taal').children)b.setAttribute('aria-pressed',b.dataset.l==taal);
+ for(const b of $('taalM').children)b.setAttribute('aria-pressed',b.dataset.l==taal);
+ $('taalK').querySelector('use').setAttribute('href','#vlag-'+taal);$('taalK').querySelector('small').textContent=taal=='en'?'Language':'Taal';$('taalK').querySelector('b').textContent=taal=='en'?'English':'Nederlands';
  if(bewaar)try{localStorage.setItem('taal',taal)}catch{}};
-$('taal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)kies(b.dataset.l,true)});
+const taalOpen=o=>{$('taalM').hidden=!o;$('taalK').setAttribute('aria-expanded',o)};
+$('taalK').addEventListener('click',()=>{const o=$('taalM').hidden;taalOpen(o);if(o){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+$('taalM').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){kies(b.dataset.l,true);taalOpen(false);$('taalK').focus({preventScroll:true})}});
+document.addEventListener('click',e=>{if(!e.target.closest('#taal'))taalOpen(false)});
+$('taal').addEventListener('keydown',e=>{if(e.key=='Escape'){taalOpen(false);$('taalK').focus()}});
 new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(zet)}).observe(document.body,{childList:true,subtree:true});
 let begin=new URLSearchParams(location.search).get('lang');if(!begin)try{begin=localStorage.getItem('taal')}catch{}
 kies(begin);
