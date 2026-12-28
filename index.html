@@ -34,15 +34,20 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 :focus-visible{outline:3px solid var(--b2);outline-offset:3px}
 
 header{position:sticky;top:0;z-index:20;background:rgba(8,9,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:16px;min-height:56px}
+header .w{display:flex;align-items:center;gap:12px;min-height:56px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto}
 .logo svg{width:28px;height:28px;flex:none}
 .logo span{font:italic 800 14.5px Sora,sans-serif;line-height:1.05;letter-spacing:.01em}.logo small{display:block;font:italic 700 10px Sora,sans-serif;color:#fff;letter-spacing:.02em;margin-top:2px}
 nav{display:flex;gap:2px}
-nav a{text-decoration:none;color:#c8ced5;padding:10px;border-radius:6px;font-weight:500;font-size:14px}
-header nav a[aria-current]{color:#fff;background:linear-gradient(var(--b),var(--b)) 50% 100%/calc(100% - 20px) 2px no-repeat}nav a:hover{color:#fff;background:var(--ch2)}
+nav a{text-decoration:none;color:#c8ced5;padding:10px 8px;border-radius:6px;font-weight:500;font-size:14px}
+header nav a[aria-current]{color:#fff;background:linear-gradient(var(--b),var(--b)) 50% 100%/calc(100% - 16px) 2px no-repeat}nav a:hover{color:#fff;background:var(--ch2)}
+header .logo,header nav a,header .hq{white-space:nowrap}header .logo{flex:none}header nav,header .hq{flex:none}header .hq{padding:0 14px;font-size:13.5px;min-height:40px}
+@media(min-width:1131px){header nav a{font-size:13.5px;padding:10px 7px}header nav{gap:0}header nav a[aria-current]{background-size:calc(100% - 14px) 2px}}
+.taal{display:flex;border:1px solid #3a4049;border-radius:7px;overflow:hidden;flex:none}
+.taal button{min-width:36px;min-height:40px;border:0;background:none;color:#c8ced5;font:600 13px Inter,sans-serif;cursor:pointer}
+.taal button:hover{color:#fff;background:var(--ch2)}.taal button[aria-pressed=true]{background:var(--b);color:#04141a}.taal button:focus-visible{outline-offset:-3px}
 .menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:8px;cursor:pointer}
-@media(max-width:1020px){
+@media(max-width:1130px){
  header nav{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px 18px}
  header nav.open{display:flex}.menu{display:inline-flex;align-items:center;justify-content:center}header .hq{display:none}}
 
@@ -266,6 +271,7 @@ header{view-transition-name:kop}
  <nav id="nav">
   <a href="#home">Hoofdpagina</a><a href="#competenties">Competenties</a><a href="#over">Over ons</a><a href="#diensten">Diensten</a><a href="#beveiliging">Beveiliging</a><a href="#werkplaats">Werkplaats</a><a href="#projecten">Projecten</a><a href="#contact">Contact</a>
  </nav>
+ <div class="taal" id="taal" role="group" aria-label="Taal"><button type="button" data-l="nl" lang="nl" title="Nederlands">NL</button><button type="button" data-l="en" lang="en" title="English">EN</button></div>
  <a class="btn p hq" href="#contact">Offerte aanvragen</a>
  <button class="menu" id="menu" aria-label="Menu openen" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg></button>
 </div></header>
@@ -344,7 +350,7 @@ header{view-transition-name:kop}
    <span class="k">Beveiligingssystemen</span>
    <h2>Camerabewaking, toegangscontrole en intercom</h2>
    <p class="lead">Naast elektrotechniek ontwerpen en installeren wij complete beveiligingsoplossingen voor bedrijven, magazijnen, horeca en industrie. Wij werken onder meer met apparatuur van Hikvision: van IP-camera’s en recorders tot toegangscontrole, intercom en alarm.</p>
-   <p class="lead">Omdat wij zelf de bekabeling, voeding en het netwerk aanleggen, levert u één partij die het hele systeem verzorgt: advies, installatie, configuratie en onderhoud.</p>
+   <p class="lead">Omdat wij zelf de bekabeling, voeding en het netwerk aanleggen, heeft u één partij die het hele systeem verzorgt: advies, installatie, configuratie en onderhoud.</p>
    <div class="acts"><a class="btn p" href="#contact" data-sec>Beveiligingsadvies aanvragen</a></div>
   </div>
   <div class="ill foto rv" id="secIll"></div>
@@ -438,7 +444,7 @@ header{view-transition-name:kop}
   <p>Aanvragen die niet tot een opdracht leiden, bewaren wij niet langer dan nodig en verwijderen wij uiterlijk <span id="pvTermijn">12 maanden</span> na het laatste contact. Leidt uw aanvraag tot een opdracht, dan bewaren wij de gegevens zolang dat nodig is voor de opdracht en zolang de wet dat vereist, zoals de fiscale bewaarplicht van 7 jaar voor de administratie.</p>
 
   <h3>7. Cookies en statistieken</h3>
-  <p>Deze website plaatst geen tracking- of advertentiecookies en gebruikt geen analysediensten.</p>
+  <p>Deze website plaatst geen tracking- of advertentiecookies en gebruikt geen analysediensten. Uw taalkeuze wordt alleen in uw eigen browser bewaard.</p>
 
   <h3>8. Beveiliging</h3>
   <p>Wij nemen passende maatregelen om uw gegevens te beschermen tegen verlies en onbevoegde toegang, zoals beveiligde verbindingen en beveiligde toegang tot ons e-mailaccount.</p>
@@ -453,6 +459,314 @@ header{view-transition-name:kop}
   <p>Wij kunnen deze privacyverklaring aanpassen. De meest recente versie staat altijd op deze website.</p>
  </div>
 </dialog>
+
+<script>
+/* Engelse vertaling: Nederlands -> Engels */
+const EN={"Hoofdpagina":"Home",
+"Competenties":"Expertise",
+"Over ons":"About us",
+"Diensten":"Services",
+"Beveiliging":"Security",
+"Werkplaats":"Workshop",
+"Projecten":"Projects",
+"Offerte aanvragen":"Request a quote",
+"Elektrotechniek · Amsterdam":"Electrical engineering · Amsterdam",
+"Elektrotechnische installaties voor":"Electrical installations for",
+"industrie, datacenters":"industry, data centres",
+"en bedrijven":"and businesses",
+"Van kabeltracés en aandrijvingen tot schakelkasten en PLC-automatisering. Balhan Tech & Elektro ontwerpt, bouwt, programmeert en installeert, technisch en betrouwbaar.":"From cable routes and drives to control panels and PLC automation. Balhan Tech & Elektro designs, builds, programs and installs, with technical skill and reliability.",
+"Neem contact op":"Contact us",
+"Beveiliging en automatisering":"Security and automation",
+"Schakelmateriaal":"Switchgear",
+"Verlichting":"Lighting",
+"Hikvision, Rockwell, Siemens, Danfoss en ABB":"Hikvision, Rockwell, Siemens, Danfoss and ABB",
+"Acht vakgebieden, één aanspreekpunt":"Eight fields, one point of contact",
+"Camerabewaking, toegangscontrole en intercom":"Video surveillance, access control and intercom",
+"Schakelkasten en kabels, voorbereid in eigen huis":"Control panels and cables, prepared in-house",
+"Een indruk van het werk dat wij doen":"An impression of the work we do",
+"Elektrotechnisch installatiebedrijf uit Amsterdam":"Electrical installation company from Amsterdam",
+"Van kabel tot PLC: alles in één hand":"From cable to PLC: everything from one source",
+"Elektrotechniek, automatisering en beveiliging onder één dak. Onze competenties, gemonteerd op één rail.":"Electrical engineering, automation and security under one roof. Our expertise, mounted on a single rail.",
+"Beveiliging met Hikvision-systemen":"Security with Hikvision systems",
+"Camerabewaking, opname, toegangscontrole en video-intercom: wij installeren, configureren en onderhouden Hikvision-apparatuur.":"Video surveillance, recording, access control and video intercom: we install, configure and maintain Hikvision equipment.",
+"Apparatuur":"Hardware",
+"IP-camera’s":"IP cameras",
+"NVR-recorders":"NVR recorders",
+"Toegangsterminals":"Access terminals",
+"Video-intercom":"Video intercom",
+"Programmatuur":"Software",
+"Referentieprojecten":"Reference projects",
+"Automatisering met Allen-Bradley en Studio 5000":"Automation with Allen-Bradley and Studio 5000",
+"Besturingen, bedienpanelen en frequentieregelaars in de Rockwell-omgeving, inclusief integratie in bestaande lijnen.":"Controllers, operator panels and variable frequency drives in the Rockwell environment, including integration into existing lines.",
+"Automatisering met SIMATIC en TIA Portal":"Automation with SIMATIC and TIA Portal",
+"PLC-programmering, HMI en aandrijvingen binnen de Siemens-omgeving: van nieuwbouw tot modificatie van bestaande installaties.":"PLC programming, HMI and drives in the Siemens environment: from new builds to modifications of existing installations.",
+"Inbedrijfstelling":"Commis­sioning",
+"Aandrijvingen met Danfoss-frequentieregelaars":"Drive technology with Danfoss frequency drives",
+"Montage, aansluiting, parametrering en inbedrijfstelling van Danfoss-frequentieregelaars voor motoren, pompen, ventilatoren en transportbanden.":"Mounting, connection, parameter setting and commissioning of Danfoss frequency drives for motors, pumps, fans and conveyors.",
+"Aandrijvingen met ABB-frequentieregelaars":"Drive technology with ABB frequency drives",
+"Montage, aansluiting, parametrering en inbedrijfstelling van ABB-frequentieregelaars, van losse motor tot complete productielijn.":"Mounting, connection, parameter setting and commissioning of ABB frequency drives, from a single motor to a complete production line.",
+"Elektrotechniek":"Electrical engineering",
+"Automatisering":"Automation",
+"Data en netwerk":"Data and networks",
+"Industriële installaties":"Industrial installations",
+"Kabeltrekken & tracés":"Cable pulling & routes",
+"Machineaansluitingen":"Machine connections",
+"Frequentieregelaars & aandrijvingen":"Frequency drives & motors",
+"Schakelkastenbouw":"Panel building",
+"PLC-programmering Rockwell":"PLC program­ming Rockwell",
+"PLC-programmering Siemens":"PLC program­ming Siemens",
+"Datacenter-infra":"Data centre infra",
+"Gestructureerde bekabeling":"Structured cabling",
+"Industriële netwerken":"Industrial networks",
+"Horeca & commercieel":"Hospitality & commercial",
+"Camerabewaking":"Video surveil­lance",
+"Toegangscontrole":"Access control",
+"Intercom & alarm":"Intercom & alarm",
+"Werkplaatsassemblage":"Workshop assembly",
+"Technisch vakmanschap, van werkplaats tot oplevering":"Technical craftsmanship, from workshop to handover",
+"Balhan Tech & Elektro is een elektrotechnisch installatiebedrijf uit Amsterdam. Wij werken voor industriële klanten, bouwbedrijven, datacenterbeheerders en commerciële ondernemingen.":"Balhan Tech & Elektro is an electrical installation company from Amsterdam. We work for industrial clients, construction companies, data centre operators and commercial businesses.",
+"Naast de installatie zelf verzorgen wij ook de automatisering: wij hebben referentieprojecten uitgevoerd met Rockwell- en Siemens-besturingen en hun programmeeromgeving, van PLC-programma tot bedieningspaneel.":"Besides the installation itself, we also take care of the automation: we have carried out reference projects with Rockwell and Siemens controllers and their programming environments, from PLC program to operator panel.",
+"Met een eigen magazijn en werkplaats bereiden we werk voor, bouwen we schakelkasten en assembleren we componenten vóórdat we op locatie komen. Dat betekent minder tijd op de bouwplaats en een strakke planning.":"With our own warehouse and workshop, we prepare work, build control panels and assemble components before we arrive on site. That means less time on the construction site and a tight schedule.",
+"Ontwerp":"Design",
+"Engineering van panelen en installaties":"Engineering of panels and installations",
+"Assemblage":"Assembly",
+"Voorbereiding in eigen werkplaats":"Preparation in our own workshop",
+"Installatie":"Installation",
+"Uitvoering op locatie, netjes en veilig":"On-site work, neat and safe",
+"Oplevering":"Handover",
+"Testen, documentatie en overdracht":"Testing, documentation and handover",
+"Onze diensten":"Our services",
+"Acht vakgebieden, één aanspreekpunt. Van voorbereiding in de werkplaats tot installatie en oplevering op locatie.":"Eight fields, one point of contact. From preparation in the workshop to installation and handover on site.",
+"Dienst bespreken":"Discuss a service",
+"Industriële kabelinstallatie en kabeltrekken":"Industrial cable installation and cable pulling",
+"Aanleg van kabeltracés en het trekken van voedings- en stuurkabels in industriële omgevingen.":"Building cable routes and pulling power and control cables in industrial environments.",
+"Kabeltrekken, ook over lange tracés":"Cable pulling, including long routes",
+"Kabelgoten, ladders en draagsystemen":"Cable trays, ladders and support systems",
+"Kabelroutering en -bevestiging":"Cable routing and fastening",
+"Etikettering en tracédocumentatie":"Labelling and route documentation",
+"Offerte voor deze dienst →":"Quote for this service →",
+"Elektrische bedrading en machineaansluitingen":"Electrical wiring and machine connections",
+"Bedrading van installaties en het aansluiten van machines en productielijnen.":"Wiring of installations and connecting machines and production lines.",
+"Krachtstroom- en stuurstroombedrading":"Power and control wiring",
+"Aansluiten van machines en lijnen":"Connecting machines and lines",
+"Aansluitkasten en klemmenstroken":"Junction boxes and terminal strips",
+"Controle en meting na aansluiting":"Inspection and measurement after connection",
+"Frequentieregelaars en motoraandrijvingen":"Frequency drives and motor control",
+"Installatie en aansluiting van frequentieregelaars en motoraandrijvingen.":"Installation and connection of variable frequency drives and motors.",
+"Montage van frequentieregelaars":"Mounting of frequency drives",
+"Motoraansluitingen en bekabeling":"Motor connections and cabling",
+"EMC-gerichte bekabeling en afscherming":"EMC-compliant cabling and shielding",
+"Inbedrijfstelling van Danfoss- en ABB-regelaars":"Commissioning of Danfoss and ABB drives",
+"Datacenter-infrastructuur":"Data centre infrastructure",
+"Elektrische infrastructuur, energieverdeling en gestructureerde bekabeling voor datacenters.":"Electrical infrastructure, power distribution and structured cabling for data centres.",
+"Energieverdeling en PDU-aansluitingen":"Power distribution and PDU connections",
+"Voedingsbekabeling naar racks":"Power cabling to racks",
+"Gestructureerde bekabeling (koper en glas)":"Structured cabling (copper and fibre)",
+"Kabelbeheer en etikettering":"Cable management and labelling",
+"Schakelkasten: engineering tot installatie":"Control panels: from engineering to installation",
+"Engineering, ontwerp, assemblage en installatie van besturings- en verdeelkasten.":"Engineering, design, assembly and installation of control and distribution panels.",
+"Ontwerp en schema’s":"Design and schematics",
+"Assemblage en bedrading in eigen werkplaats":"Assembly and wiring in our own workshop",
+"Testen vóór uitlevering":"Testing before delivery",
+"Plaatsing en aansluiting op locatie":"Placement and connection on site",
+"Commerciële en industriële verlichting":"Commercial and industrial lighting",
+"Verlichtingsinstallaties voor hallen, magazijnen, kantoren en buitenterreinen.":"Lighting installations for halls, warehouses, offices and outdoor areas.",
+"Hal- en magazijnverlichting":"Hall and warehouse lighting",
+"LED-ombouw en vervanging":"LED conversion and replacement",
+"Noodverlichting":"Emergency lighting",
+"Buiten- en terreinverlichting":"Outdoor and site lighting",
+"Horeca, kantoren en commerciële panden":"Hospitality, offices and commercial premises",
+"Elektrische installaties voor restaurants, kantoren, winkels en andere commerciële ruimtes.":"Electrical installations for restaurants, offices, shops and other commercial spaces.",
+"Groepenkasten en verdeling":"Consumer units and distribution",
+"Aansluiting van keukenapparatuur":"Connection of kitchen equipment",
+"Wandcontactdozen en data-aansluitingen":"Power sockets and data points",
+"Verbouwing en uitbreiding":"Renovation and extension",
+"PLC-automatisering Rockwell & Siemens":"PLC automation Rockwell & Siemens",
+"Programmeren, aanpassen en in bedrijf stellen van besturingen, met referentieprojecten op beide platformen.":"Programming, modifying and commissioning control systems, with reference projects on both platforms.",
+"HMI- en SCADA-schermen":"HMI and SCADA screens",
+"Inbedrijfstelling en storingsanalyse":"Commissioning and fault analysis",
+"Beveiligingssystemen":"Security systems",
+"Naast elektrotechniek ontwerpen en installeren wij complete beveiligingsoplossingen voor bedrijven, magazijnen, horeca en industrie. Wij werken onder meer met apparatuur van Hikvision: van IP-camera’s en recorders tot toegangscontrole, intercom en alarm.":"Besides electrical work, we design and install complete security solutions for businesses, warehouses, hospitality and industry. We work with Hikvision equipment, among others: from IP cameras and recorders to access control, intercom and alarm.",
+"Omdat wij zelf de bekabeling, voeding en het netwerk aanleggen, levert u één partij die het hele systeem verzorgt: advies, installatie, configuratie en onderhoud.":"Because we install the cabling, power supply and network ourselves, you have one partner for the whole system: advice, installation, configuration and maintenance.",
+"Omdat wij zelf de bekabeling, voeding en het netwerk aanleggen, heeft u één partij die het hele systeem verzorgt: advies, installatie, configuratie en onderhoud.":"Because we install the cabling, power supply and network ourselves, you have one partner for the whole system: advice, installation, configuration and maintenance.",
+"Beveiligingsadvies aanvragen":"Request security advice",
+"Camerabewaking (CCTV)":"Video surveillance (CCTV)",
+"IP-camerasystemen voor binnen en buiten, afgestemd op uw terrein en risico’s.":"IP camera systems for indoors and outdoors, tailored to your site and risks.",
+"Vaste, koepel- en draaibare camera’s":"Fixed, dome and PTZ cameras",
+"Nachtzicht en kleurbeeld bij weinig licht":"Night vision and colour images in low light",
+"Slimme detectie van personen en voertuigen":"Smart detection of people and vehicles",
+"Kentekenherkenning (ANPR) voor terreinen":"Number plate recognition (ANPR) for sites",
+"Opname en videobeheer":"Recording and video management",
+"Netwerkrecorders en beheerprogramma’s om beelden veilig op te slaan en terug te kijken.":"Network recorders and management software to store and play back footage securely.",
+"NVR-recorders met ruime opslag":"NVR recorders with ample storage",
+"Instellen van bewaartermijnen":"Setting retention periods",
+"Meekijk- en terugkijkstations":"Live view and playback stations",
+"Koppeling van meerdere locaties":"Linking multiple locations",
+"Bepaal wie waar en wanneer naar binnen mag, met pas, code of gezichtsherkenning.":"Decide who may enter where and when, with card, code or facial recognition.",
+"Kaart- en codelezers":"Card and code readers",
+"Gezichtsherkenningsterminals":"Facial recognition terminals",
+"Elektrische sloten en deurbediening":"Electric locks and door control",
+"Beheer van gebruikers en tijdzones":"Management of users and time schedules",
+"Zie en spreek bezoekers bij de deur of poort, ook vanaf uw telefoon.":"See and speak to visitors at the door or gate, also from your phone.",
+"Deurstations voor bedrijven en woningen":"Door stations for businesses and homes",
+"Binnenmonitoren":"Indoor monitors",
+"Poort- en slagboomaansluiting":"Gate and barrier connection",
+"Doorschakelen naar uw mobiele telefoon":"Call forwarding to your mobile phone",
+"INGESCHAKELD":"ARMED",
+"Inbraakbeveiliging":"Intrusion protection",
+"Alarmsystemen met bewegingsmelders en sensoren voor panden en terreinen.":"Alarm systems with motion detectors and sensors for buildings and sites.",
+"Alarmcentrales en bediendelen":"Alarm control panels and keypads",
+"Bewegings- en openingsmelders":"Motion and opening detectors",
+"Sirenes en flitslichten":"Sirens and strobe lights",
+"Koppeling met camerabeelden":"Link with camera footage",
+"Netwerk, PoE en bekabeling":"Network, PoE and cabling",
+"De basis onder elk beveiligingssysteem: bekabeling, netwerkschakelaars en voeding.":"The foundation of every security system: cabling, network switches and power supply.",
+"Netwerkbekabeling naar camera’s":"Network cabling to cameras",
+"PoE-netwerkschakelaars: data en voeding in één kabel":"PoE switches: data and power in one cable",
+"Noodstroom (UPS) voor het systeem":"Backup power (UPS) for the system",
+"Netjes afgewerkte kabeltracés":"Neatly finished cable routes",
+"Op afstand bekijken":"Remote viewing",
+"Altijd toegang tot uw beelden en meldingen via app of computer.":"Always access to your footage and alerts via app or computer.",
+"Rechtstreeks meekijken op telefoon en computer":"Live view on phone and computer",
+"Meldingen bij detectie":"Alerts on detection",
+"Veilige configuratie van de toegang":"Secure access configuration",
+"Uitleg en overdracht aan gebruikers":"Instruction and handover to users",
+"1. Advies en schouw":"1. Advice and site survey",
+"Wij bekijken de locatie en adviseren over posities en apparatuur":"We inspect the location and advise on positions and equipment",
+"2. Ontwerp":"2. Design",
+"Camerastandpunten, netwerk en opslag op papier":"Camera positions, network and storage on paper",
+"3. Installatie en configuratie":"3. Installation and configuration",
+"Bekabeling, montage en instellen van het systeem":"Cabling, mounting and system setup",
+"4. Overdracht en service":"4. Handover and service",
+"Uitleg aan gebruikers, onderhoud op afroep":"User instruction, maintenance on call",
+"Werkplaats & magazijn":"Workshop & warehouse",
+"Voorbereid in eigen huis":"Prepared in-house",
+"In onze werkplaats en ons magazijn bereiden we installaties voor: kabels op maat, schakelkasten gebouwd en getest, materiaal klaar voor transport. Klik op een beeld om te vergroten.":"In our workshop and warehouse we prepare installations: cables cut to size, control panels built and tested, materials ready for transport. Click an image to enlarge.",
+"Elektrische assemblage":"Electrical assembly",
+"Montage en bedrading op de werkbank":"Mounting and wiring on the workbench",
+"Kabelvoorbereiding":"Cable preparation",
+"Kabels op lengte, gestript en gemerkt":"Cables cut, stripped and marked",
+"Panelen opgebouwd in eigen werkplaats":"Panels built in our own workshop",
+"Gereedschap en meetapparatuur":"Tools and measuring equipment",
+"Professioneel gereedschap en meetinstrumenten":"Professional tools and measuring instruments",
+"Magazijn":"Warehouse",
+"Kabelhaspels en materiaal op voorraad":"Cable reels and materials in stock",
+"Test en controle":"Testing and inspection",
+"Functionele tests vóór uitlevering":"Functional tests before delivery",
+"Montage, bedrading en etikettering":"Mounting, wiring and labelling",
+"Op lengte, gestript, gemerkt":"Cut, stripped, marked",
+"Voorraad en logistiek per project":"Stock and logistics per project",
+"Testen":"Testing",
+"Functioneel getest vóór uitlevering":"Functionally tested before delivery",
+"Een algemene indruk van het soort werk dat wij uitvoeren. Klik op een onderdeel om de beelden te bekijken.":"A general impression of the kind of work we carry out. Click an item to view the images.",
+"Alle":"All",
+"Industrie":"Industry",
+"Datacenter":"Data centre",
+"Schakelkasten":"Control panels",
+"Commercieel":"Commercial",
+"Kabeltracés, machineaansluitingen en aandrijvingen in productieomgevingen.":"Cable routes, machine connections and drives in production environments.",
+"Datacenters en serverruimtes":"Data centres and server rooms",
+"Energieverdeling, voeding naar racks en gestructureerde bekabeling.":"Power distribution, supply to racks and structured cabling.",
+"Schakel- en besturingskasten":"Switchgear and control panels",
+"Ontwerp, opbouw, bedrading en test in onze eigen werkplaats.":"Design, assembly, wiring and testing in our own workshop.",
+"LED-verlichting, lichtlijnen en voeding voor hallen en magazijnen.":"LED lighting, light lines and power supply for halls and warehouses.",
+"Horeca en winkels":"Hospitality and retail",
+"Groepenkasten, keukenaansluitingen en sfeerverlichting.":"Consumer units, kitchen connections and ambient lighting.",
+"Kantoren en bedrijfspanden":"Offices and business premises",
+"Elektrische installatie, databekabeling en verlichting.":"Electrical installation, data cabling and lighting.",
+"Camerabewaking en toegangscontrole":"Video surveillance and access control",
+"Beveiliging van gebouwen, ingangen en bedrijfsterreinen.":"Security for buildings, entrances and business sites.",
+"Automatisering met Rockwell":"Automation with Rockwell",
+"Besturing en visualisatie met Allen-Bradley en Studio 5000.":"Control and visualisation with Allen-Bradley and Studio 5000.",
+"Automatisering met Siemens":"Automation with Siemens",
+"PLC- en HMI-automatisering met Siemens SIMATIC en TIA Portal.":"PLC and HMI automation with Siemens SIMATIC and TIA Portal.",
+"Intercom en alarmsystemen":"Intercom and alarm systems",
+"Video-intercom, inbraakalarm en meekijken op afstand.":"Video intercom, intrusion alarm and remote viewing.",
+"Een project in voorbereiding? Vraag vrijblijvend een offerte aan.":"Planning a project? Request a quote without obligation.",
+"Vertel ons per e-mail over uw project. Wij nemen zo snel mogelijk contact met u op voor een kennismaking of offerte.":"Tell us about your project by email. We will get back to you as soon as possible for an introduction or a quote.",
+"E-mail":"Email",
+"Adres · bekijk op de kaart":"Address · view on map",
+"Privacyverklaring":"Privacy statement",
+"Laatst bijgewerkt: 28 december 2026":"Last updated: 28 December 2026",
+"Balhan Tech & Elektro hecht waarde aan uw privacy. In deze verklaring leggen wij uit welke persoonsgegevens wij via deze website verwerken, waarom wij dat doen en welke rechten u heeft. Wij houden ons aan de Algemene verordening gegevensbescherming (AVG).":"Balhan Tech & Elektro values your privacy. This statement explains which personal data we process through this website, why we do so and what rights you have. We comply with the General Data Protection Regulation (GDPR).",
+"1. Wie zijn wij":"1. Who we are",
+"E-mail:":"Email:",
+"KvK-nummer:":"Chamber of Commerce (KvK) number:",
+"volgt":"to follow",
+"Wij zijn verantwoordelijk voor de verwerking van uw persoonsgegevens zoals beschreven in deze verklaring.":"We are responsible for the processing of your personal data as described in this statement.",
+"2. Welke gegevens wij verwerken":"2. Which data we process",
+"Wanneer u ons een e-mail stuurt, verwerken wij de gegevens die u daarin zelf opgeeft, zoals:":"When you send us an email, we process the data you provide in it, such as:",
+"uw naam en eventueel uw bedrijfsnaam":"your name and, if applicable, your company name",
+"uw e-mailadres en eventueel uw telefoonnummer":"your email address and, if applicable, your phone number",
+"informatie over uw project, zoals de locatie en de gewenste planning":"information about your project, such as the location and desired schedule",
+"andere informatie die u in uw bericht vermeldt":"other information you include in your message",
+"Wij vragen u geen bijzondere persoonsgegevens (zoals gezondheidsgegevens) of gevoelige gegevens (zoals een BSN) in uw e-mail te vermelden.":"Please do not include special categories of personal data (such as health data) or sensitive data (such as a citizen service number, BSN) in your email.",
+"3. Waarvoor wij uw gegevens gebruiken":"3. What we use your data for",
+"om uw aanvraag of vraag te beantwoorden;":"to answer your request or question;",
+"om een offerte op te stellen en contact met u op te nemen over uw project;":"to prepare a quote and contact you about your project;",
+"om een eventuele opdracht voor te bereiden en uit te voeren.":"to prepare and carry out a possible assignment.",
+"Wij gebruiken uw gegevens niet voor nieuwsbrieven of reclame en verkopen ze niet aan derden.":"We do not use your data for newsletters or advertising and do not sell it to third parties.",
+"4. Grondslag":"4. Legal basis",
+"Wij verwerken uw gegevens omdat dit nodig is om op uw verzoek maatregelen te nemen vóór het sluiten van een overeenkomst, zoals het opstellen van een offerte (artikel 6 lid 1 sub b AVG), en op basis van ons gerechtvaardigd belang om vragen die per e-mail binnenkomen te beantwoorden (artikel 6 lid 1 sub f AVG).":"We process your data because this is necessary to take steps at your request before entering into a contract, such as preparing a quote (Article 6(1)(b) GDPR), and on the basis of our legitimate interest in answering questions received by email (Article 6(1)(f) GDPR).",
+"5. Met wie wij gegevens delen":"5. With whom we share data",
+"Voor het ontvangen van e-mail en voor deze website maken wij gebruik van de volgende dienstverleners:":"To receive email and to run this website, we use the following service providers:",
+"(Gmail): de e-maildienst waarop wij uw berichten ontvangen.":"(Gmail): the email service on which we receive your messages.",
+": voor de lettertypen van deze website. Daarbij wordt uw IP-adres door uw browser aan Google doorgegeven.":": for the fonts on this website. Your browser passes your IP address to Google in the process.",
+"Deze partijen kunnen gegevens verwerken op servers buiten de Europese Economische Ruimte, bijvoorbeeld in de Verenigde Staten. Wij delen uw gegevens verder alleen met derden als dat nodig is voor de uitvoering van een opdracht of als wij daartoe wettelijk verplicht zijn.":"These parties may process data on servers outside the European Economic Area, for example in the United States. Otherwise, we only share your data with third parties if this is necessary to carry out an assignment or if we are legally required to do so.",
+"6. Hoe lang wij gegevens bewaren":"6. How long we keep data",
+"Aanvragen die niet tot een opdracht leiden, bewaren wij niet langer dan nodig en verwijderen wij uiterlijk":"We keep requests that do not lead to an assignment no longer than necessary and delete them no later than",
+"12 maanden":"12 months",
+"na het laatste contact. Leidt uw aanvraag tot een opdracht, dan bewaren wij de gegevens zolang dat nodig is voor de opdracht en zolang de wet dat vereist, zoals de fiscale bewaarplicht van 7 jaar voor de administratie.":"after the last contact. If your request leads to an assignment, we keep the data for as long as needed for the assignment and as long as the law requires, such as the 7-year retention obligation for tax records.",
+"7. Cookies en statistieken":"7. Cookies and statistics",
+"Deze website plaatst geen tracking- of advertentiecookies en gebruikt geen analysediensten. Uw taalkeuze wordt alleen in uw eigen browser bewaard.":"This website does not place tracking or advertising cookies and does not use analytics services. Your language choice is stored only in your own browser.",
+"8. Beveiliging":"8. Security",
+"Wij nemen passende maatregelen om uw gegevens te beschermen tegen verlies en onbevoegde toegang, zoals beveiligde verbindingen en beveiligde toegang tot ons e-mailaccount.":"We take appropriate measures to protect your data against loss and unauthorised access, such as secure connections and secured access to our email account.",
+"9. Uw rechten":"9. Your rights",
+"U heeft het recht om uw persoonsgegevens in te zien, te laten corrigeren of te laten verwijderen. Ook kunt u bezwaar maken tegen de verwerking, de verwerking laten beperken en uw gegevens laten overdragen. Stuur uw verzoek naar":"You have the right to access, correct or delete your personal data. You may also object to the processing, have the processing restricted and have your data transferred. Send your request to",
+". Wij reageren binnen één maand.":". We will respond within one month.",
+"10. Klacht indienen":"10. Filing a complaint",
+"Bent u niet tevreden over hoe wij met uw gegevens omgaan? Neem dan eerst contact met ons op. U heeft daarnaast altijd het recht een klacht in te dienen bij de Autoriteit Persoonsgegevens via":"Not satisfied with how we handle your data? Please contact us first. You also always have the right to file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) via",
+"11. Wijzigingen":"11. Changes",
+"Wij kunnen deze privacyverklaring aanpassen. De meest recente versie staat altijd op deze website.":"We may amend this privacy statement. The most recent version is always available on this website.",
+"Balhan Tech & Elektro, naar de hoofdpagina":"Balhan Tech & Elektro, go to home page",
+"Menu openen":"Open menu",
+"Filter competenties":"Filter expertise",
+"Schakelkast in opbouw":"Control panel under construction",
+"Beveiligingscamera aan de gevel":"Security camera on the wall",
+"Filter projecten":"Filter projects",
+"Kabelgoten en tracé":"Cable trays and route",
+"Frequentieregelaars":"Frequency drives",
+"Meting na oplevering":"Measurement after handover",
+"Rackrij met voeding":"Row of racks with power supply",
+"Energieverdeling":"Power distribution",
+"Kast in opbouw":"Panel under construction",
+"Bedrading op de werkbank":"Wiring on the workbench",
+"Eindtest":"Final test",
+"Klaar voor transport":"Ready for transport",
+"Halverlichting":"Hall lighting",
+"Lichtlijnen":"Light lines",
+"Voedingstracé":"Power supply route",
+"Groepenkast":"Consumer unit",
+"Sfeerverlichting":"Ambient lighting",
+"Kantoorruimte":"Office space",
+"Bekabeling":"Cabling",
+"Buitencamera aan de gevel":"Outdoor camera on the wall",
+"Recorder en monitor":"Recorder and monitor",
+"Toegangscontrole bij de ingang":"Access control at the entrance",
+"PoE-netwerkschakelaar en bekabeling":"PoE switch and cabling",
+"Besturing en HMI":"Control and HMI",
+"PLC-rack en bedienpaneel":"PLC rack and operator panel",
+"Besturingskast":"Control panel",
+"Aandrijvingen":"Drives",
+"Alarmsysteem":"Alarm system",
+"Koepelcamera binnen":"Indoor dome camera",
+"Beelden op de telefoon":"Footage on the phone",
+"Fotogalerij":"Photo gallery",
+"Sluiten":"Close",
+"Vorige foto":"Previous image",
+"Volgende foto":"Next image",
+"Taal":"Language"};
+</script>
 
 <script>
 /* foto's (Unsplash-licentie), ingebed zodat de site uit een enkel bestand bestaat */
@@ -488,6 +802,7 @@ res:`<path ${P} d="M4 3v8a3 3 0 0 0 3 3v7M7 3v6M10 3v8a3 3 0 0 1-3 3M17 21V3c-2 
 
 /* illustrated scenes, 320x180 */
 const sc={
+drv:`<defs><linearGradient id='dB' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='#1f4258'/><stop offset='1' stop-color='#0e1d28'/></linearGradient><linearGradient id='dW' x1='0' x2='1'><stop offset='0' stop-color='#f1f7fb'/><stop offset='.75' stop-color='#cddbe4'/><stop offset='1' stop-color='#93a9b7'/></linearGradient><linearGradient id='dG' x1='0' x2='1'><stop offset='0' stop-color='#5b6c78'/><stop offset='.7' stop-color='#3d4c57'/><stop offset='1' stop-color='#26323b'/></linearGradient><linearGradient id='dK' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#8fa9b8'/><stop offset='1' stop-color='#5d7686'/></linearGradient></defs><rect width='320' height='180' fill='url(#dB)'/><rect y='10' width='320' height='18' fill='url(#dK)' opacity='.55'/><rect y='148' width='320' height='20' fill='url(#dK)' opacity='.55'/><g stroke='#1b3341' stroke-width='3' opacity='.8'><path d='M6 14v12M6 150v14'/><path d='M20.6 14v12M20.6 150v14'/><path d='M35.2 14v12M35.2 150v14'/><path d='M49.8 14v12M49.8 150v14'/><path d='M64.4 14v12M64.4 150v14'/><path d='M79 14v12M79 150v14'/><path d='M93.6 14v12M93.6 150v14'/><path d='M108.2 14v12M108.2 150v14'/><path d='M122.8 14v12M122.8 150v14'/><path d='M137.4 14v12M137.4 150v14'/><path d='M152 14v12M152 150v14'/><path d='M166.6 14v12M166.6 150v14'/><path d='M181.2 14v12M181.2 150v14'/><path d='M195.8 14v12M195.8 150v14'/><path d='M210.4 14v12M210.4 150v14'/><path d='M225 14v12M225 150v14'/><path d='M239.6 14v12M239.6 150v14'/><path d='M254.2 14v12M254.2 150v14'/><path d='M268.8 14v12M268.8 150v14'/><path d='M283.4 14v12M283.4 150v14'/><path d='M298 14v12M298 150v14'/><path d='M312.6 14v12M312.6 150v14'/></g><path d='M0 88H320' stroke='#9fb4c1' stroke-width='11' opacity='.45'/><path d='M0 88H320' stroke='#40596a' stroke-width='3' opacity='.6'/><g fill='none' stroke-width='2.4'><path d='M112 40V8M121 40V8M130 40V8' stroke='#0d1216'/><path d='M196 40V8M205 40V8M214 40V8' stroke='#0d1216'/></g><g fill='none' stroke-width='5' stroke-linecap='butt'><path d='M104 138v44' stroke='#6d4b3a'/><path d='M115 138v44' stroke='#0d1216'/><path d='M126 138v44' stroke='#8d9aa3'/><path d='M137 138v44' stroke='#4f9b57'/><path d='M137 138v44' stroke='#d9cf4a' stroke-dasharray='4 5'/></g><g fill='none' stroke-width='5' stroke-linecap='butt'><path d='M190 138v44' stroke='#6d4b3a'/><path d='M201 138v44' stroke='#0d1216'/><path d='M212 138v44' stroke='#8d9aa3'/><path d='M223 138v44' stroke='#4f9b57'/><path d='M223 138v44' stroke='#d9cf4a' stroke-dasharray='4 5'/></g><rect x='92' y='36' width='66' height='106' rx='5' fill='#06101a' opacity='.45' transform='translate(5 4)'/><rect x='178' y='36' width='66' height='106' rx='5' fill='#06101a' opacity='.45' transform='translate(5 4)'/><rect x='90' y='34' width='66' height='106' rx='5' fill='url(#dW)' stroke='#7f97a6'/><g stroke='#8aa0ae' stroke-width='1.6'><path d='M98 39h50M98 43h50'/></g><text x='97' y='56' font-family='Inter,Arial' font-weight='700' font-size='9' fill='#22323c'>ABB</text><text x='149' y='56' font-family='Inter,Arial' font-weight='600' font-size='7' fill='#40545f' text-anchor='end'>ACS380</text><rect x='97' y='61' width='52' height='46' rx='4' fill='#1a252d'/><rect x='101' y='65' width='44' height='19' rx='2' fill='#0b2a36' stroke='#3fc6e6' stroke-width='.8'/><text x='123' y='78.500' font-family='Inter,Arial' font-weight='600' font-size='10.500' fill='#6fe0fa' text-anchor='middle'>50.0 Hz</text><g fill='#5f7482'><circle cx='123' cy='95.500' r='7'/><rect x='101' y='90' width='11' height='5' rx='2'/><rect x='134' y='90' width='11' height='5' rx='2'/></g><rect x='101' y='98' width='11' height='5' rx='2' fill='#c9493f'/><rect x='134' y='98' width='11' height='5' rx='2' fill='#48a860'/><path d='m120 93 3-3 3 3M120 98l3 3 3-3' fill='none' stroke='#dbe7ee' stroke-width='1.3'/><rect x='97' y='112' width='52' height='9' rx='1' fill='#3f9a63'/><g fill='#123322'><path d='M100 114h4v5h-4zM107 114h4v5h-4zM114 114h4v5h-4zM121 114h4v5h-4zM128 114h4v5h-4zM135 114h4v5h-4zM142 114h4v5h-4z'/></g><rect x='97' y='126' width='52' height='13' rx='1.500' fill='#24333d'/><circle cx='104' cy='132.5' r='3.6' fill='#aebfca' stroke='#4b6472'/><path d='M101.8 132.5h4.4' stroke='#33454f' stroke-width='1.1'/><circle cx='115' cy='132.5' r='3.6' fill='#aebfca' stroke='#4b6472'/><path d='M112.8 132.5h4.4' stroke='#33454f' stroke-width='1.1'/><circle cx='126' cy='132.5' r='3.6' fill='#aebfca' stroke='#4b6472'/><path d='M123.8 132.5h4.4' stroke='#33454f' stroke-width='1.1'/><circle cx='137' cy='132.5' r='3.6' fill='#aebfca' stroke='#4b6472'/><path d='M134.8 132.5h4.4' stroke='#33454f' stroke-width='1.1'/><rect x='176' y='34' width='66' height='106' rx='5' fill='url(#dG)' stroke='#1b262d'/><g stroke='#1d2930' stroke-width='1.8'><path d='M184 39h50M184 43h50'/></g><rect x='176' y='48' width='66' height='62' fill='#2a3740'/><rect x='182' y='52' width='54' height='22' rx='2' fill='#0b2a36' stroke='#3fc6e6' stroke-width='.8'/><text x='209' y='67' font-family='Inter,Arial' font-weight='600' font-size='11' fill='#6fe0fa' text-anchor='middle'>48.2 Hz</text><g fill='#8397a4'><rect x='183' y='79' width='11' height='8' rx='2'/><rect x='197' y='79' width='11' height='8' rx='2'/><rect x='183' y='90' width='11' height='8' rx='2'/><rect x='197' y='90' width='11' height='8' rx='2'/></g><rect x='211' y='79' width='11' height='8' rx='2' fill='#48a860'/><rect x='211' y='90' width='11' height='8' rx='2' fill='#c9493f'/><circle cx='230' cy='88.500' r='6' fill='#8397a4'/><path d='M230 88.500l3-4' stroke='#1a252d' stroke-width='1.600'/><text x='209' y='107' font-family='Inter,Arial' font-weight='600' font-size='7' fill='#e6eff4' text-anchor='middle'>PowerFlex 525</text><rect x='183' y='112' width='52' height='9' rx='1' fill='#3f9a63'/><g fill='#123322'><path d='M186 114h4v5h-4zM193 114h4v5h-4zM200 114h4v5h-4zM207 114h4v5h-4zM214 114h4v5h-4zM221 114h4v5h-4zM228 114h4v5h-4z'/></g><rect x='183' y='126' width='52' height='13' rx='1.500' fill='#16222a'/><circle cx='190' cy='132.5' r='3.6' fill='#aebfca' stroke='#4b6472'/><path d='M187.8 132.5h4.4' stroke='#33454f' stroke-width='1.1'/><circle cx='201' cy='132.5' r='3.6' fill='#aebfca' stroke='#4b6472'/><path d='M198.8 132.5h4.4' stroke='#33454f' stroke-width='1.1'/><circle cx='212' cy='132.5' r='3.6' fill='#aebfca' stroke='#4b6472'/><path d='M209.8 132.5h4.4' stroke='#33454f' stroke-width='1.1'/><circle cx='223' cy='132.5' r='3.6' fill='#aebfca' stroke='#4b6472'/><path d='M220.8 132.5h4.4' stroke='#33454f' stroke-width='1.1'/><g fill='none' stroke-width='2' stroke-linecap='round'><path d='M144 117C158 124 166 124 167 150' stroke='#3fc6e6'/><path d='M137 117C156 130 162 128 163 150' stroke='#e9f2f7'/><path d='M188 117C174 124 170 128 171 150' stroke='#e2a23c'/><path d='M230 117C250 122 254 130 254 150' stroke='#3fc6e6'/><path d='M223 117C246 128 249 132 249 150' stroke='#e9f2f7'/></g>`,
 cab:'<g fill="none" stroke-width="6" stroke-linecap="round"><path d="M-10 60C80 60 100 120 330 110" stroke="#3fc6e6"/><path d="M-10 80C90 80 110 140 330 130" stroke="#e9edf1"/><path d="M-10 100C100 100 120 150 330 150" stroke="#5f6772"/></g><path d="M0 40H320" stroke="#3a424d" stroke-width="10"/><g stroke="#3a424d" stroke-width="4"><path d="M60 0v36M200 0v36"/></g>',
 tray:'<path d="M0 50h320v14H0zM0 110h320v14H0z" fill="#1b1f25" stroke="#3a424d"/><g stroke-width="5" fill="none"><path d="M0 46H320" stroke="#3fc6e6"/><path d="M0 40H320" stroke="#e9edf1"/><path d="M0 104H320" stroke="#5f6772"/><path d="M0 98H320" stroke="#3fc6e6" class="flow"/></g><g stroke="#3a424d" stroke-width="4"><path d="M40 0v50M160 0v50M280 0v50M40 64v46M160 64v46M280 64v46"/></g>',
 wir:'<rect x="20" y="70" width="70" height="60" fill="#1b1f25" stroke="#3a424d"/><rect x="100" y="50" width="90" height="80" fill="#1b1f25" stroke="#3a424d"/><path d="M0 40H320" stroke="#1f5f70" stroke-width="8"/><path d="M0 40H320" stroke="#3fc6e6" stroke-width="3" class="flow"/><path d="M55 40v30M145 40v10M240 40v50" stroke="#3fc6e6" stroke-width="2"/><rect x="210" y="90" width="60" height="40" fill="#1b1f25" stroke="#3a424d"/><circle cx="240" cy="110" r="9" fill="none" stroke="#3fc6e6" stroke-width="3"/>',
@@ -519,7 +834,7 @@ const scene=(k,img,alt='')=>img?`<img src="${img}" alt="${alt}" loading="lazy">`
 const svc=[
 ['cab','Industriële kabelinstallatie en kabeltrekken','Aanleg van kabeltracés en het trekken van voedings- en stuurkabels in industriële omgevingen.',['Kabeltrekken, ook over lange tracés','Kabelgoten, ladders en draagsystemen','Kabelroutering en -bevestiging','Etikettering en tracédocumentatie']],
 ['wir','Elektrische bedrading en machineaansluitingen','Bedrading van installaties en het aansluiten van machines en productielijnen.',['Krachtstroom- en stuurstroombedrading','Aansluiten van machines en lijnen','Aansluitkasten en klemmenstroken','Controle en meting na aansluiting']],
-['vfd','Frequentieregelaars en motoraandrijvingen','Installatie en aansluiting van frequentieregelaars en motoraandrijvingen.',['Montage van frequentieregelaars','Motoraansluitingen en bekabeling','EMC-gerichte bekabeling en afscherming','Inbedrijfstelling van Danfoss- en ABB-regelaars']],
+['drv','Frequentieregelaars en motoraandrijvingen','Installatie en aansluiting van frequentieregelaars en motoraandrijvingen.',['Montage van frequentieregelaars','Motoraansluitingen en bekabeling','EMC-gerichte bekabeling en afscherming','Inbedrijfstelling van Danfoss- en ABB-regelaars']],
 ['dc','Datacenter-infrastructuur','Elektrische infrastructuur, energieverdeling en gestructureerde bekabeling voor datacenters.',['Energieverdeling en PDU-aansluitingen','Voedingsbekabeling naar racks','Gestructureerde bekabeling (koper en glas)','Kabelbeheer en etikettering']],
 ['pan','Schakelkasten: engineering tot installatie','Engineering, ontwerp, assemblage en installatie van besturings- en verdeelkasten.',['Ontwerp en schema’s','Assemblage en bedrading in eigen werkplaats','Testen vóór uitlevering','Plaatsing en aansluiting op locatie']],
 ['lig','Commerciële en industriële verlichting','Verlichtingsinstallaties voor hallen, magazijnen, kantoren en buitenterreinen.',['Hal- en magazijnverlichting','LED-ombouw en vervanging','Noodverlichting','Buiten- en terreinverlichting']],
@@ -600,11 +915,11 @@ const pjs=[
 {cat:'Automatisering',t:'Automatisering met Siemens',d:'PLC- en HMI-automatisering met Siemens SIMATIC en TIA Portal.',fotos:[{k:'plc',c:'PLC-rack en bedienpaneel'},{k:'pan',c:'Besturingskast'},{k:'vfd',c:'Aandrijvingen'}]},
 {cat:'Beveiliging',t:'Intercom en alarmsystemen',d:'Video-intercom, inbraakalarm en meekijken op afstand.',fotos:[{k:'icom',c:'Video-intercom'},{k:'alarm',c:'Alarmsysteem'},{k:'dome',c:'Koepelcamera binnen'},{k:'app',c:'Beelden op de telefoon'}]}];
 const cats=['Alle',...new Set(pjs.map(p=>p.cat))];
-$('flt').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i==0}">${c}</button>`).join('');
+$('flt').innerHTML=cats.map((c,i)=>`<button type="button" data-c="${c}" aria-pressed="${i==0}">${c}</button>`).join('');
 const camI='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l2-3h4l2 3"/></svg>';
 const drawPj=c=>{$('pj').innerHTML=pjs.map((p,i)=>[p,i]).filter(([p])=>c=='Alle'||p.cat==c).map(([p,i])=>`<article class="pj"><button class="cv" data-p="${i}" aria-label="Open fotogalerij: ${p.t}">${p.fotos.slice(0,3).map(f=>`<div>${scene(f.k,f.img,f.c)}</div>`).join('')}<span class="cnt">${camI}${p.fotos.length} beelden</span></button><div class="tx"><span class="cat">${p.cat}</span><h3>${p.t}</h3><p>${p.d}</p></div></article>`).join('')};
 drawPj('Alle');
-$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('flt').children)x.setAttribute('aria-pressed',x==b);drawPj(b.textContent)});
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('flt').children)x.setAttribute('aria-pressed',x==b);drawPj(b.dataset.c)});
 
 /* lightbox */
 const lb=$('lb'),trk=$('trk');let set=[],cur=0;
@@ -633,14 +948,15 @@ nav.addEventListener('click',e=>{if(e.target.tagName=='A'){nav.classList.remove(
 const secs=[...document.querySelectorAll('main>section')],pagesOf=s=>(s.dataset.p||s.id).split(' ');
 const pages=new Set(secs.flatMap(pagesOf));
 let page='';
+const titel=()=>{const a=nav.querySelector('[aria-current]');document.title=(page=='home'||!a?'':a.textContent+' | ')+'Balhan Tech & Elektro'};
 const show=()=>{let p=location.hash.slice(1);
  if(p=='privacyverklaring'&&page)return;
  if(!pages.has(p))p='home';
  page=p;
  secs.forEach(s=>s.classList.toggle('act',pagesOf(s).includes(p)));
- let name='';
- nav.querySelectorAll('a').forEach(a=>{const on=a.hash=='#'+p;if(on){a.setAttribute('aria-current','page');name=a.textContent}else a.removeAttribute('aria-current')});
- document.title=(p=='home'?'':name+' | ')+'Balhan Tech & Elektro';
+ 
+ nav.querySelectorAll('a').forEach(a=>{const on=a.hash=='#'+p;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ titel();
  scrollTo(0,0)};
 const volgorde=[...nav.querySelectorAll('a')].map(a=>a.hash.slice(1)),rustig=matchMedia('(prefers-reduced-motion:reduce)');
 let beurt=0;
@@ -669,7 +985,31 @@ pv.addEventListener('click',e=>{if(e.target==pv)pv.close()});
 if(location.hash=='#privacyverklaring')pvOpen();
 addEventListener('hashchange',()=>{if(location.hash=='#privacyverklaring')pvOpen()});
 
+/* taal: Nederlands is de basis, EN bevat de Engelse vertaling per tekst */
+const orgT=new WeakMap(),orgA=new WeakMap();let taal='nl';
+const naarEn=k=>{let m;
+ if(Object.hasOwn(EN,k))return EN[k];
+ if(m=k.match(/^(\d+) beelden$/))return m[1]+' images';
+ if(m=k.match(/^Beeld (\d+) van (\d+)$/))return`Image ${m[1]} of ${m[2]}`;
+ if(m=k.match(/^(\d+) competenties\. Kies/))return m[1]+' areas of expertise. Choose a group to highlight those modules.';
+ if(m=k.match(/^(\d+) van (\d+) competenties in (.+)\. Klik/))return`${m[1]} of ${m[2]} areas of expertise in ${naarEn(m[3])}. Click again to show all.`;
+ if(m=k.match(/^Vergroot: (.+)$/))return'Enlarge: '+naarEn(m[1]);
+ if(m=k.match(/^Open fotogalerij: (.+)$/))return'Open photo gallery: '+naarEn(m[1]);
+ if(k.startsWith('©'))return k.replace('KvK nummer volgt','KvK number to follow');
+ if(m=k.match(/^([^:]+): (.+)$/)){if(Object.hasOwn(EN,m[1])&&Object.hasOwn(EN,m[2]))return EN[m[1]]+': '+EN[m[2]]}
+ return k};
+const vert=s=>{if(taal=='nl')return s;const k=s.replace(/\u00ad/g,'').replace(/\s+/g,' ').trim();if(!k)return s;const e=naarEn(k);return e==k?s:s.match(/^\s*/)[0]+e+s.match(/\s*$/)[0]};
+const zetT=n=>{if(/^(SCRIPT|STYLE)$/.test(n.parentNode?.nodeName))return;if(!orgT.has(n))orgT.set(n,n.data);const v=vert(orgT.get(n));if(n.data!=v)n.data=v};
+const zetA=e=>{for(const a of['aria-label','alt']){if(!e.hasAttribute(a))continue;const o=orgA.get(e)||{};o[a]??=e.getAttribute(a);orgA.set(e,o);e.setAttribute(a,vert(o[a]))}};
+const zet=r=>{if(r.nodeType==3)return zetT(r);if(r.nodeType!=1)return;const w=document.createTreeWalker(r,5);let n=r;do n.nodeType==3?zetT(n):zetA(n);while(n=w.nextNode())};
+const kies=(l,bewaar)=>{taal=l=='en'?'en':'nl';document.documentElement.lang=taal;zet(document.body);titel();
+ for(const b of $('taal').children)b.setAttribute('aria-pressed',b.dataset.l==taal);
+ if(bewaar)try{localStorage.setItem('taal',taal)}catch{}};
+$('taal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)kies(b.dataset.l,true)});
+new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(zet)}).observe(document.body,{childList:true,subtree:true});
+let begin=new URLSearchParams(location.search).get('lang');if(!begin)try{begin=localStorage.getItem('taal')}catch{}
+kies(begin);
+
 }
 </script>
-</body>
-</html>
+</body></html>
