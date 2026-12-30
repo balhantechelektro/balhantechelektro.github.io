@@ -250,6 +250,24 @@ header nav .sub a:hover{text-decoration:none}.sub a:hover b{text-decoration:unde
 #contact .band{-webkit-mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,#000 86%,transparent);mask-composite:intersect}
 /* LinkedIn bij de directeur */
 .wie figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}.li{display:block;flex:none;width:28px;height:28px}.li svg{display:block;width:100%;height:100%}.li rect{fill:var(--b)}.li path{fill:#18283d}a.li:hover rect{fill:#74d6ec}
+
+/* verfijning: korte pagina's vullen het scherm, zodat de golf altijd aan de voet zit */
+main{display:flex;flex-direction:column}main>section.act{flex:1 0 auto;width:100%}
+main>section.act:has(>.vlak){display:flex;flex-direction:column}main>section.act>.vlak{flex:1 0 auto}
+/* start: lijst op dezelfde lijn als de kop, hele rij aanklikbaar met pijl */
+.wijzer{max-width:none;margin:0}.wijzer a{grid-template-columns:minmax(0,300px) minmax(0,1fr) 22px;padding:20px 0;align-items:center}.wijzer b{font-size:25px}
+.wijzer a::after{content:"";justify-self:end;width:10px;height:10px;margin-right:4px;border:solid var(--koper);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s}.wijzer a:hover::after{transform:translateX(4px) rotate(45deg)}.wijzer a:hover span{color:var(--ink)}
+/* competenties: fotoparen op een lijn, link herkenbaar */
+@media(min-width:761px){.vak.v3{align-items:stretch}.v3>div{display:flex;flex-direction:column}.v3 .paar{margin-top:auto;padding-top:22px}}
+#bvL{color:var(--b);font-weight:600;text-underline-offset:4px}
+/* over ons: stappen over de volle breedte, doelen op hetzelfde raster */
+.gang{max-width:none}
+@media(min-width:761px){.gang li{grid-template-columns:34px minmax(0,250px) minmax(0,1fr)}#over .gang li{padding:19px 0}#over .vlak .w{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px 16px}#over .vlak h3{font-size:27px}}
+/* menu blijft op een regel op smalle schermen */
+header nav a{white-space:nowrap}
+@media(min-width:921px) and (max-width:1000px){header .w{gap:8px}header nav a{padding-inline:7px;font-size:14px}}
+@media(max-width:760px){.wijzer a{grid-template-columns:minmax(0,1fr) 22px;padding:15px 0}.wijzer b{font-size:22px}.wijzer span{grid-area:2/1}.wijzer a::after{grid-area:1/2/3/3}}
+@media(prefers-reduced-motion:reduce){.wijzer a::after{transition:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
